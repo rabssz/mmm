@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Güzel Emlak - Ev Bulmanın Kolay Yolu</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">
+                <span class="logo-icon">🏠</span>
+                <h1>Güzel Emlak</h1>
+            </div>
+            <nav>
+                <a href="#ilanlar">İlanlar</a>
+                <a href="#hakkimizda">Hakkımızda</a>
+                <a href="#iletisim">İletişim</a>
+            </nav>
+            <button class="btn-cta">İlan Ver</button>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="container">
+            <div class="hero-content">
+                <h2>Hayalinizdeki Evi Bulun</h2>
+                <p>En güzel evler en uygun fiyatlarla</p>
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="Şehir veya ilçe ara...">
+                    <button onclick="filterListings()">Ara</button>
+                </div>
+                <div class="quick-filters">
+                    <button class="filter-btn active" data-filter="all">Tümü</button>
+                    <button class="filter-btn" data-filter="satilik">Satılık</button>
+                    <button class="filter-btn" data-filter="kiralik">Kiralık</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="ilanlar" class="listings">
+        <div class="container">
+            <h2>📋 Son İlanlar</h2>
+            <div class="listing-grid" id="listingGrid">
+                <!-- İlan 1 -->
+                <div class="listing-card" data-type="satilik" data-location="istanbul kadıköy">
+                    <div class="listing-image">
+                        <span class="badge satilik">Satılık</span>
+                        <div class="image-placeholder">🏢</div>
+                    </div>
+                    <div class="listing-info">
+                        <div class="listing-header">
+                            <h3>3+1 Daire - Kadıköy</h3>
+                            <button class="btn-favorite" onclick="toggleFavorite(this)">♡</button>
+                        </div>
+                        <p class="location">📍 İstanbul, Kadıköy</p>
+                        <div class="features">
+                            <span>🛏️ 3 Oda</span>
+                            <span>🚿 2 Banyo</span>
+                            <span>📐 120m²</span>
+                        </div>
+                        <p class="price">₺ 2.500.000</p>
+                        <button class="btn-detail" onclick="openModal('3+1 Daire - Kadıköy', 'Satılık', '₺ 2.500.000', 'İstanbul, Kadıköy', '3 Oda, 2 Banyo, 120m²')">Detayları Gör</button>
+                    </div>
+                </div>
+
+                <!-- İlan 2 -->
+                <div class="listing-card" data-type="kiralik" data-location="istanbul beşiktaş">
+                    <div class="listing-image">
+                        <span class="badge kiralik">Kiralık</span>
+                        <div class="image-placeholder">🏠</div>
+                    </div>
+                    <div class="listing-info">
+                        <div class="listing-header">
+                            <h3>2+1 Daire - Beşiktaş</h3>
+                            <button class="btn-favorite" onclick="toggleFavorite(this)">♡</button>
+                        </div>
+                        <p class="location">📍 İstanbul, Beşiktaş</p>
+                        <div class="features">
+                            <span>🛏️ 2 Oda</span>
+                            <span>🚿 1 Banyo</span>
+                            <span>📐 85m²</span>
+                        </div>
+                        <p class="price">₺ 25.000 / ay</p>
+                        <button class="btn-detail" onclick="openModal('2+1 Daire - Beşiktaş', 'Kiralık', '₺ 25.000 / ay', 'İstanbul, Beşiktaş', '2 Oda, 1 Banyo, 85m²')">Detayları Gör</button>
+                    </div>
+                </div>
+
+                <!-- İlan 3 -->
+                <div class="listing-card" data-type="satilik" data-location="muğla göcek">
+                    <div class="listing-image">
+                        <span class="badge satilik">Satılık</span>
+                        <div class="image-placeholder">🏡</div>
+                    </div>
+                    <div class="listing-info">
+                        <div class="listing-header">
+                            <h3>Villa - Göcek</h3>
+                            <button class="btn-favorite" onclick="toggleFavorite(this)">♡</button>
+                        </div>
+                        <p class="location">📍 Muğla, Göcek</p>
+                        <div class="features">
+                            <span>🛏️ 5 Oda</span>
+                            <span>🚿 3 Banyo</span>
+                            <span>📐 350m²</span>
+                        </div>
+                        <p class="price">₺ 15.000.000</p>
+                        <button class="btn-detail" onclick="openModal('Villa - Göcek', 'Satılık', '₺ 15.000.000', 'Muğla, Göcek', '5 Oda, 3 Banyo, 350m²')">Detayları Gör</button>
+                    </div>
+                </div>
+
+                <!-- İlan 4 -->
+                <div class="listing-card" data-type="kiralik" data-location="ankara çankaya">
+                    <div class="listing-image">
+                        <span class="badge kiralik">Kiralık</span>
+                        <div class="image-placeholder">🏢</div>
+                    </div>
+                    <div class="listing-info">
+                        <div class="listing-header">
+                            <h3>1+1 Stüdyo - Çankaya</h3>
+                            <button class="btn-favorite" onclick="toggleFavorite(this)">♡</button>
+                        </div>
+                        <p class="location">📍 Ankara, Çankaya</p>
+                        <div class="features">
+                            <span>🛏️ 1 Oda</span>
+                            <span>🚿 1 Banyo</span>
+                            <span>📐 45m²</span>
+                        </div>
+                        <p class="price">₺ 18.000 / ay</p>
+                        <button class="btn-detail" onclick="openModal('1+1 Stüdyo - Çankaya', 'Kiralık', '₺ 18.000 / ay', 'Ankara, Çankaya', '1 Oda, 1 Banyo, 45m²')">Detayları Gör</button>
+                    </div>
+                </div>
+
+                <!-- İlan 5 -->
+                <div class="listing-card" data-type="satilik" data-location="izmir karşıyaka">
+                    <div class="listing-image">
+                        <span class="badge satilik">Satılık</span>
+                        <div class="image-placeholder">🏠</div>
+                    </div>
+                    <div class="listing-info">
+                        <div class="listing-header">
+                            <h3>4+1 Daire - Karşıyaka</h3>
+                            <button class="btn-favorite" onclick="toggleFavorite(this)">♡</button>
+                        </div>
+                        <p class="location">📍 İzmir, Karşıyaka</p>
+                        <div class="features">
+                            <span>🛏️ 4 Oda</span>
+                            <span>🚿 2 Banyo</span>
+                            <span>📐 160m²</span>
+                        </div>
+                        <p class="price">₺ 4.200.000</p>
+                        <button class="btn-detail" onclick="openModal('4+1 Daire - Karşıyaka', 'Satılık', '₺ 4.200.000', 'İzmir, Karşıyaka', '4 Oda, 2 Banyo, 160m²')">Detayları Gör</button>
+                    </div>
+                </div>
+
+                <!-- İlan 6 -->
+                <div class="listing-card" data-type="kiralik" data-location="bursa nilüfer">
+                    <div class="listing-image">
+                        <span class="badge kiralik">Kiralık</span>
+                        <div class="image-placeholder">🏡</div>
+                    </div>
+                    <div class="listing-info">
+                        <div class="listing-header">
+                            <h3>3+1 Daire - Nilüfer</h3>
+                            <button class="btn-favorite" onclick="toggleFavorite(this)">♡</button>
+                        </div>
+                        <p class="location">📍 Bursa, Nilüfer</p>
+                        <div class="features">
+                            <span>🛏️ 3 Oda</span>
+                            <span>🚿 2 Banyo</span>
+                            <span>📐 110m²</span>
+                        </div>
+                        <p class="price">₺ 22.000 / ay</p>
+                        <button class="btn-detail" onclick="openModal('3+1 Daire - Nilüfer', 'Kiralık', '₺ 22.000 / ay', 'Bursa, Nilüfer', '3 Oda, 2 Banyo, 110m²')">Detayları Gör</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="hakkimizda" class="about">
+        <div class="container">
+            <h2>🏢 Hakkımızda</h2>
+            <p>Güzel Emlak olarak 2010 yılından beri ailelerin hayalindeki evleri bulmalarına yardımcı oluyoruz. Güvenilir, şeffaf ve müşteri odaklı hizmet anlayışımızla binlerce aileyi yeni evlerine kavuşturduk.</p>
+            <div class="stats">
+                <div class="stat">
+                    <h3>5000+</h3>
+                    <p>Mutlu Müşteri</p>
+                </div>
+                <div class="stat">
+                    <h3>1200+</h3>
+                    <p>Aktif İlan</p>
+                </div>
+                <div class="stat">
+                    <h3>15</h3>
+                    <p>Yıllık Deneyim</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="iletisim" class="contact">
+        <div class="container">
+            <h2>📞 İletişim</h2>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <h3>📍 Adres</h3>
+                    <p>Bağdat Caddesi No: 123, Kadıköy/İstanbul</p>
+                </div>
+                <div class="contact-item">
+                    <h3>📞 Telefon</h3>
+                    <p>+90 212 123 45 67</p>
+                </div>
+                <div class="contact-item">
+                    <h3>✉️ E-posta</h3>
+                    <p>info@guzelemlak.com</p>
+                </div>
+            </div>
+            <form class="contact-form">
+                <input type="text" placeholder="Adınız Soyadınız">
+                <input type="email" placeholder="E-posta Adresiniz">
+                <input type="tel" placeholder="Telefon Numaranız">
+                <textarea placeholder="Mesajınız" rows="4"></textarea>
+                <button type="submit">Gönder</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Güzel Emlak</h3>
+                    <p>Hayalinizdeki evi bulmanın en kolay yolu.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Hızlı Linkler</h3>
+                    <a href="#ilanlar">İlanlar</a>
+                    <a href="#hakkimizda">Hakkımızda</a>
+                    <a href="#iletisim">İletişim</a>
+                </div>
+                <div class="footer-section">
+                    <h3>İletişim</h3>
+                    <p>📍 Bağdat Caddesi No: 123</p>
+                    <p>📞 +90 212 123 45 67</p>
+                    <p>✉️ info@guzelemlak.com</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Güzel Emlak. Tüm hakları saklıdır.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal -->
+    <div class="modal" id="propertyModal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal()">&times;</span>
+            <div class="modal-header">
+                <h2 id="modalTitle">İlan Başlığı</h2>
+                <span class="modal-badge" id="modalType">Satılık</span>
+            </div>
+            <div class="modal-body">
+                <div class="modal-image">
+                    <div class="modal-image-placeholder">🏠</div>
+                </div>
+                <div class="modal-details">
+                    <p class="modal-price" id="modalPrice">₺ 0</p>
+                    <p class="modal-location" id="modalLocation">📍 Konum</p>
+                    <p class="modal-features" id="modalFeatures">Özellikler</p>
+                    <div class="modal-description">
+                        <h4>Açıklama</h4>
+                        <p>Bu mülk harika bir konuma sahip. Modern tasarıma sahip, geniş ve aydınlık bir yaşam alanı sunuyor. Yakın çevrede okullar, alışveriş merkezleri ve toplu taşıma araçları bulunmaktadır.</p>
+                    </div>
+                    <div class="modal-actions">
+                        <button class="btn-contact">İletişime Geç</button>
+                        <button class="btn-tour">Sanal Tur</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scroll to Top Button -->
+    <button class="scroll-top" id="scrollTopBtn" onclick="scrollToTop()">↑</button>
+
+    <script src="script.js"></script>
+</body>
+</html>
